@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>骨灰盒存放温湿度怎么控？监测工具与记录方法 - 骨灰盒.cn</title>
+<meta name="description" content="骨灰盒存放温湿度控制在多少合适？本文给出湿度40%–60%、温度不超过35℃的目标区间，讲清温湿度计怎么选、摆哪里、如何用盐测法校准，并附记录表模板。">
+<meta name="keywords" content="骨灰盒存放温湿度,骨灰盒保存湿度,骨灰盒存放温度,温湿度计怎么选,骨灰盒防潮监测">
+<link rel="canonical" href="https://xn--0nx29kk17a.cn/news/guhuihe-wenshidu-2026.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='10' y='6' width='44' height='52' rx='8' fill='%233A5A6B'/%3E%3Crect x='16' y='14' width='32' height='30' rx='4' fill='%23F4EBD9'/%3E%3Cpath d='M22 52h20' stroke='%23D9A441' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@600;700;900&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4EF;--bg-2:#EBE6DC;--card:#FFFFFF;--ink:#22262A;--muted:#6E6A60;
+  --teal:#3A5A6B;--teal-2:#5E8296;--teal-deep:#2B4450;--dark:#1E2B33;
+  --line:rgba(58,90,107,.18);--gold:#B8934A;--gold-2:#D9B878;
+  --serif:"Noto Serif SC",serif;--sans:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.8;font-size:15.5px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+@media(max-width:480px){.wrap{padding:0 16px}}
+.top{background:rgba(246,244,239,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.top-in{max-width:1100px;margin:0 auto;padding:0 20px;height:62px;display:flex;align-items:center;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-weight:900;font-size:19px}
+.logo svg{width:24px;height:24px}
+.logo .dot{color:var(--teal)}
+.top .back{margin-left:auto;font-size:13.5px;font-weight:600;color:var(--teal);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--teal);border-radius:99px;transition:.15s}
+.top .back:hover{background:var(--teal);color:#F2EFE6}
+.art-head{background:linear-gradient(160deg,var(--dark) 0%,#22343E 100%);color:#E9E4D8;padding:52px 0 44px}
+.art-head .cat{display:inline-block;font-size:12px;letter-spacing:.16em;color:var(--gold-2);font-weight:700;margin-bottom:12px;border:1px solid rgba(217,184,120,.4);padding:4px 12px;border-radius:99px}
+.art-head h1{font-family:var(--serif);font-weight:900;font-size:clamp(24px,4vw,38px);line-height:1.3;margin-bottom:14px}
+.art-head .meta{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:#B9C3C1}
+.art-head .meta span{display:inline-flex;align-items:center;gap:6px}
+.art-head .meta svg{width:14px;height:14px;color:var(--gold-2)}
+.art-body{padding:44px 0 20px}
+.lead{font-size:16.5px;line-height:1.9;color:var(--ink);border-left:3px solid var(--gold-2);padding-left:16px;margin-bottom:30px}
+.art-body h2{font-family:var(--serif);font-size:22px;font-weight:900;margin:38px 0 16px;padding-top:6px}
+.art-body h2::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--teal);margin-right:10px;transform:rotate(45deg)}
+.art-body h3{font-family:var(--serif);font-size:18px;font-weight:900;margin:26px 0 12px}
+.art-body p{margin-bottom:16px;color:#3A3E40}
+.art-body ul{margin:0 0 18px 4px;list-style:none}
+.art-body ul li{position:relative;padding-left:22px;margin-bottom:9px;color:#3A3E40}
+.art-body ul li::before{content:"";position:absolute;left:4px;top:10px;width:7px;height:7px;border-radius:50%;background:var(--gold-2)}
+.art-body b{color:var(--teal-deep);font-weight:700}
+.art-body .src{font-size:12.5px;color:#8F866B}
+.art-body .src a{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.tbl{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;min-width:520px}
+th{background:var(--bg-2);color:var(--teal-deep);font-weight:700;font-size:13.5px;text-align:left;padding:11px 14px;border-bottom:1px solid var(--line)}
+td{padding:11px 14px;font-size:14px;color:#3A3E40;border-bottom:1px dashed var(--line);vertical-align:top}
+tr:last-child td{border-bottom:none}
+td b{color:var(--teal-deep)}
+.tip{display:flex;gap:12px;background:#F1EEE4;border:1px solid #D9CEAE;border-radius:12px;padding:15px 18px;margin:20px 0;font-size:14px;color:#5E5233}
+.tip svg{width:19px;height:19px;flex:none;margin-top:2px;color:var(--gold)}
+.rel-sec{background:var(--bg-2);border-top:1px solid var(--line);padding:40px 0}
+.rel-sec h3{font-family:var(--serif);font-size:19px;font-weight:900;margin-bottom:16px}
+.rel-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;transition:.18s}
+.rel:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(30,43,51,.10);border-color:rgba(58,90,107,.45)}
+.rel b{font-family:var(--serif);font-size:15.5px;display:block;margin-bottom:6px;line-height:1.5}
+.rel i{font-style:normal;font-size:13px;color:var(--muted)}
+@media(max-width:700px){.rel-grid{grid-template-columns:1fr}}
+.footer{background:var(--dark);color:#A9B4B1;padding:34px 0 26px;font-size:13px}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
+.footer .mail{color:var(--gold-2);font-weight:600}
+.footer .disc{width:100%;color:#8B9795;font-size:12px;line-height:1.8;border-top:1px solid rgba(217,184,120,.18);padding-top:14px;margin-top:6px}
+a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <a class="logo" href="../index.html" aria-label="骨灰盒.cn 首页">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="6" width="44" height="52" rx="8" fill="#3A5A6B"/><rect x="16" y="14" width="32" height="30" rx="4" fill="#F4EBD9"/><path d="M22 52h20" stroke="#D9A441" stroke-width="3" stroke-linecap="round"/></svg>
+      <span>骨灰盒<span class="dot">.cn</span></span>
+    </a>
+    <a class="back" href="../index.html#news">← 返回资讯列表</a>
+  </div>
+</div>
+
+<header class="art-head">
+  <div class="wrap">
+    <span class="cat">保养维护</span>
+    <h1>骨灰盒存放温湿度怎么控？监测工具与记录方法</h1>
+    <div class="meta">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2026-12-22</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20"/><path d="M2 12h20"/><circle cx="12" cy="12" r="2"/></svg>骨灰盒.cn 资讯</span>
+    </div>
+  </div>
+</header>
+
+<article class="art-body">
+  <div class="wrap">
+    <p class="lead">骨灰盒存放温湿度失控，是木质盒开裂、发霉、金属件生锈的第一诱因，而多数家庭根本没有测过自己家的湿度。把骨灰盒存放温湿度管起来，其实只需要三样东西：一个数字温湿度计、一个固定的测量点、一张记录表。本文把目标区间、工具选择、摆放位置与记录方法一次讲清。</p>
+
+    <h2>一、目标区间：湿度 40%–60%，温度不超过 35℃</h2>
+    <p>木质骨灰盒本质是木制品，木材会随环境吸湿膨胀、失水收缩，稳定的室内湿度是防止开裂的关键。业界普遍建议把存放环境控制在相对湿度 <b>40%–60%</b>（<a href="https://woodenurnstore.com/blogs/news/how-to-care-for-your-wooden-urns-tips-for-lasting-preservation" target="_blank" rel="noopener noreferrer" class="src">来源：WoodenUrns 保养指南</a>）。国内上海市团体标准《骨灰盒》T/SFITA 004—2025 对贮存的表述是温度不高于 35℃、相对湿度不高于 70%（<a href="https://mzj.sh.gov.cn/cmsres/70/70a84d4b1c5b42c3a03c422f783edd71/8910e7481bc712661e5758c109d6a225.pdf" target="_blank" rel="noopener noreferrer" class="src">来源：上海市民政局·骨灰盒团体标准</a>），可视为家庭存放的上限红线。</p>
+    <div class="tbl">
+      <table>
+        <colgroup><col style="width:24%"><col style="width:26%"><col style="width:50%"></colgroup>
+        <thead><tr><th>指标</th><th>建议区间</th><th>超出后的典型后果</th></thead>
+        <tbody>
+          <tr><td><b>相对湿度</b></td><td>40%–60%</td><td>高于 70% 易霉斑、金属件锈蚀；低于 30% 木材收缩、开缝</td></tr>
+          <tr><td><b>温度</b></td><td>15–28℃，上限 35℃</td><td>持续高温加速漆面老化、胶层失效</td></tr>
+          <tr><td><b>温差</b></td><td>日波动 ≤5℃</td><td>昼夜温差大易结露，盒内壁挂水</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>二、工具：数字温湿度计，别用拨盘式</h2>
+    <ul>
+      <li><b>类型</b>：选带数字显示的温度+湿度一体计，几十元即可；指针式拨盘误差大、响应慢，不适合做记录；</li>
+      <li><b>功能</b>：带最大/最小值记忆更实用，能看出夜里是否出现过极端值；</li>
+      <li><b>数量</b>：一个房间至少一个。若骨灰盒放在柜内，另配一个可放入柜内的小型计；</li>
+      <li><b>校准</b>：新买和每年入秋做一次盐测——容器内放湿润食盐、密封 24 小时，空气湿度约 75%，读数偏差过大就换新（<a href="https://www.habitante.it/come-misurare-umidita-in-casa/" target="_blank" rel="noopener noreferrer" class="src">来源：Habitante·湿度计校准方法</a>）。</li>
+    </ul>
+
+    <h2>三、摆放：位置错了，读数就没有意义</h2>
+    <ul>
+      <li><b>高度</b>：离地 1–1.5 米，约相当于坐姿胸部高度，代表有人活动的空气层；</li>
+      <li><b>墙面</b>：靠内墙或家具侧面，别贴外墙，外墙表面温度低，读数会偏高；</li>
+      <li><b>避开</b>：窗户、飘窗、暖气片、空调出风口、加湿器喷口、厨房蒸汽、卫生间门边；</li>
+      <li><b>避开封闭区</b>：不要塞进密闭抽屉或柜子深处测房间湿度，那是两个不同的数据；</li>
+      <li><b>等稳定</b>：刚移动过的湿度计需 15–30 分钟才稳定，读数以稳定值为准（<a href="https://inspectandtest.net/guides/hygrometer/" target="_blank" rel="noopener noreferrer" class="src">来源：InspectandTest·湿度计使用指南</a>）。</li>
+    </ul>
+    <div class="tip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M12 8v4M12 16h.01"/></svg>
+      <span><b>两步测法：</b>先记录房间主读数，再把湿度计移到骨灰盒附近的柜内或角落，等稳定后再读一次。两个数字的<b>差值</b>往往比单独一个数字更能说明问题——柜内比房间高 15 个百分点，就该考虑通风或加干燥剂了。</span>
+    </div>
+
+    <h2>四、记录：一张表，一周见趋势</h2>
+    <p>单独一个读数说明不了什么，连续记录才能看出趋势。建议早晚各测一次，连续一周；遇梅雨、供暖、长时间开空调的时段，加测午后与睡前。</p>
+    <div class="tbl">
+      <table>
+        <colgroup><col style="width:16%"><col style="width:14%"><col style="width:14%"><col style="width:14%"><col style="width:18%"><col style="width:24%"></colgroup>
+        <thead><tr><th>日期</th><th>时间</th><th>温度℃</th><th>湿度%</th><th>测量点</th><th>当日措施</th></tr></thead>
+        <tbody>
+          <tr><td>12-22</td><td>08:00</td><td>19.5</td><td>52</td><td>客厅柜面</td><td>无</td></tr>
+          <tr><td>12-22</td><td>21:00</td><td>18.8</td><td>58</td><td>客厅柜面</td><td>开窗 20 分钟</td></tr>
+          <tr><td>12-23</td><td>08:00</td><td>19.2</td><td>61</td><td>柜内</td><td>更换干燥剂</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>记录表可以手写，也可以用手机备忘录；关键是<b>固定测量点、固定时段、同时记温度和湿度</b>（<a href="https://indoorcomfortkit.com/guides/where-to-place-hygrometer/" target="_blank" rel="noopener noreferrer" class="src">来源：IndoorComfortKit·湿度计摆放与记录</a>）。</p>
+
+    <h2>五、湿度超标的三种处置</h2>
+    <ul>
+      <li><b>短时超标（60%–70%）</b>：开窗对流 20–30 分钟，或开启除湿机 1–2 小时，之后复测；</li>
+      <li><b>持续超标（>70%）</b>：柜内加硅胶干燥剂（每 500 毫升空间约 10 克），并把骨灰盒移出潮湿角落；</li>
+      <li><b>已见霉斑</b>：先用软布干擦，不要用水擦、不要用酒精湿巾；霉斑深入木纹或漆面起泡时按《骨灰盒发霉了怎么处理》流程处置。</li>
+    </ul>
+    <p>湿度过低的处置相反：<b>低于 30%</b> 时减少除湿、加湿器不要对着盒体直吹，让湿度缓慢回升到 40% 以上即可，切忌骤升骤降。</p>
+
+    <h2>六、季节性提醒</h2>
+    <ul>
+      <li><b>梅雨季（6–7 月）</b>：全月高频监测，干燥剂半月一查；</li>
+      <li><b>供暖季（11–3 月）</b>：室内湿度常跌到 30% 以下，木盒易开缝，重点看是否低于 30%；</li>
+      <li><b>空调季</b>：长时间制冷会让湿度偏低、温差偏大，注意出风口不要正对存放位置。</li>
+    </ul>
+    <p>按季节的具体保养动作，见本站《骨灰盒冬季保养》《骨灰盒夏季保养》；防潮的整体思路见《骨灰盒怎么防潮》。</p>
+
+    <h2>七、常见问题</h2>
+    <ul>
+      <li><b>Q：家里没有温湿度计，怎么粗略判断？</b>A：看窗玻璃内侧是否挂水、木门是否发涩、衣柜是否有霉味，都是湿度偏高的信号，但这只是粗略提示，仍建议买一个。</li>
+      <li><b>Q：骨灰盒放柜子里，测房间湿度够吗？</b>A：不够。柜内空气不流通，湿度常比房间高 10–20 个百分点，柜内要单独测。</li>
+      <li><b>Q：除湿机会不会把木盒吹裂？</b>A：只要不直吹、湿度不低于 40%，正常除湿是安全的。</li>
+      <li><b>Q：温湿度记录要留多久？</b>A：至少保留一个完整年度周期，便于对比不同季节的规律。</li>
+    </ul>
+
+    <p class="src">参考资料：上海市团体标准《骨灰盒》T/SFITA 004—2025、WoodenUrns《How to Care for Your Wooden Urns》、InspectandTest《Hygrometer Guide》、IndoorComfortKit《Where to Put a Hygrometer》。</p>
+  </div>
+</article>
+
+<section class="rel-sec">
+  <div class="wrap">
+    <h3>相关阅读</h3>
+    <div class="rel-grid">
+      <a class="rel" href="guhuihe-fangchao-2026.html">
+        <b>骨灰盒怎么防潮？居家存放的六道防线</b>
+        <i>保养维护 · 2026-12-10</i>
+      </a>
+      <a class="rel" href="guhuihe-ganzaoji-2026.html">
+        <b>骨灰盒干燥剂怎么用？选型、用量与更换周期</b>
+        <i>保养维护 · 2026-12-11</i>
+      </a>
+      <a class="rel" href="guhuihe-baoxiangui-2026.html">
+        <b>骨灰盒能放保险柜吗？家用存放容器怎么选</b>
+        <i>常识知识 · 2026-12-22</i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© 2026 骨灰盒.cn · 殡葬资讯与选购指南</span>
+    <a class="mail" href="mailto:mfujun@agent.qq.com">联系：mfujun@agent.qq.com</a>
+    <p class="disc">免责声明：文中湿度与温度区间为通用保养建议，具体以骨灰盒厂家说明与属地气候条件为准。</p>
+  </div>
+</footer>
+
+</body>
+</html>
