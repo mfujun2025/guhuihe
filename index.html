@@ -160,6 +160,17 @@ button{font-family:inherit;cursor:pointer}
 .footer .mail{color:var(--gold-2);font-weight:600}
 .footer .disc{width:100%;color:#8B9795;font-size:12px;line-height:1.8;border-top:1px solid rgba(217,184,120,.18);padding-top:14px;margin-top:6px}
 a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+
+/* ===== 资讯分页 ===== */
+#news{scroll-margin-top:72px}
+.pager{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:32px}
+.pager button{font-family:var(--sans);font-size:13.5px;color:var(--teal-deep);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 13px;line-height:1.1;cursor:pointer;transition:.15s}
+.pager button:hover:not(:disabled){background:var(--bg-2);border-color:rgba(58,90,107,.45)}
+.pager button[aria-current="page"]{background:var(--teal);border-color:var(--teal);color:#F3EFE3;font-weight:700}
+.pager button:disabled{opacity:.38;cursor:default}
+.pager .gap{color:var(--muted);font-size:13px;padding:0 1px}
+.pager .pinfo{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--muted);margin-top:2px}
+@media(max-width:480px){.pager button{padding:8px 10px;font-size:13px}}
 </style>
 </head>
 <body>
@@ -2255,6 +2266,8 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
         </div>
       </a>
     </div>
+    <nav class="pager" id="news-pager" aria-label="资讯列表分页"></nav>
+
   </div>
 </section>
 
@@ -2306,5 +2319,106 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
   </div>
 </footer>
 
+<script>
+(function () {
+  var grid = document.querySelector('.news-grid');
+  var pager = document.getElementById('news-pager');
+  if (!grid || !pager) return;
+
+  var cards = [];
+  for (var i = 0; i < grid.children.length; i++) {
+    var node = grid.children[i];
+    if (node.className && node.className.indexOf('news-card') > -1) cards.push(node);
+  }
+  if (!cards.length) return;
+
+  var PER = 12;
+  var total = Math.ceil(cards.length / PER);
+  var page = 1;
+
+  function btn(text) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = text;
+    return b;
+  }
+
+  function render() {
+    var start = (page - 1) * PER;
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].style.display = (i >= start && i < start + PER) ? '' : 'none';
+    }
+
+    pager.innerHTML = '';
+
+    var prev = btn('\u2190 \u4e0a\u4e00\u9875');
+    prev.disabled = page === 1;
+    prev.onclick = function () { go(page - 1); };
+    pager.appendChild(prev);
+
+    var nums = [];
+    for (var p = 1; p <= total; p++) {
+      if (p === 1 || p === total || (p >= page - 2 && p <= page + 2)) nums.push(p);
+    }
+    var last = 0;
+    for (var k = 0; k < nums.length; k++) {
+      var n = nums[k];
+      if (last && n - last > 1) {
+        var gap = document.createElement('span');
+        gap.className = 'gap';
+        gap.textContent = '\u2026';
+        pager.appendChild(gap);
+      }
+      (function (target) {
+        var b = btn(String(target));
+        if (target === page) b.setAttribute('aria-current', 'page');
+        b.onclick = function () { go(target); };
+        pager.appendChild(b);
+      })(n);
+      last = n;
+    }
+
+    var next = btn('\u4e0b\u4e00\u9875 \u2192');
+    next.disabled = page === total;
+    next.onclick = function () { go(page + 1); };
+    pager.appendChild(next);
+
+    var info = document.createElement('span');
+    info.className = 'pinfo';
+    info.textContent = '\u5171 ' + cards.length + ' \u7bc7 \u00b7 \u7b2c ' + page + '/' + total + ' \u9875';
+    pager.appendChild(info);
+  }
+
+  function go(target, silent) {
+    if (target < 1) target = 1;
+    if (target > total) target = total;
+    if (target === page) return;
+    page = target;
+    render();
+    try { history.replaceState(null, '', '#news-page-' + page); } catch (e) {}
+    if (!silent) {
+      var sec = document.getElementById('news');
+      if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  function fromHash() {
+    var m = /#news-page-(\d+)/.exec(location.hash || '');
+    if (m) {
+      var p = parseInt(m[1], 10);
+      if (p >= 1 && p <= total) return p;
+    }
+    return 1;
+  }
+
+  page = fromHash();
+  render();
+
+  window.addEventListener('hashchange', function () {
+    var p = fromHash();
+    if (p !== page) { page = p; render(); }
+  });
+})();
+</script>
 </body>
 </html>
