@@ -171,6 +171,10 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .pager .gap{color:var(--muted);font-size:13px;padding:0 1px}
 .pager .pinfo{flex-basis:100%;text-align:center;font-size:12.5px;color:var(--muted);margin-top:2px}
 @media(max-width:480px){.pager button{padding:8px 10px;font-size:13px}}
+.pager select{font-family:var(--sans);font-size:13px;color:var(--teal-deep);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:7px 9px;cursor:pointer;line-height:1.15}
+.pager select:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.pager .psel{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-left:4px}
+@media(max-width:480px){.pager{gap:6px}.pager button{padding:7px 8px;font-size:12.5px}.pager .psel{margin-left:0}}
 </style>
 </head>
 <body>
@@ -2328,33 +2332,44 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
   var cards = [];
   for (var i = 0; i < grid.children.length; i++) {
     var node = grid.children[i];
-    if (node.className && node.className.indexOf('news-card') > -1) cards.push(node);
+    if (node.className && (' ' + node.className + ' ').indexOf(' news-card ') > -1) cards.push(node);
   }
   if (!cards.length) return;
 
-  var PER = 12;
-  var total = Math.ceil(cards.length / PER);
-  var page = 1;
+  var KEY = 'guhuihe-news-per';
+  var SIZES = [12, 24, 36, 48];
+  var per = 12;
+  try {
+    var saved = parseInt(window.localStorage.getItem(KEY), 10);
+    if (SIZES.indexOf(saved) > -1) per = saved;
+  } catch (e) {}
 
-  function btn(text) {
+  var total = 1, page = 1;
+
+  function calc() { total = Math.max(1, Math.ceil(cards.length / per)); }
+
+  function mkBtn(label, aria, handler, disabled) {
     var b = document.createElement('button');
     b.type = 'button';
-    b.textContent = text;
+    b.textContent = label;
+    if (aria) b.setAttribute('aria-label', aria);
+    if (disabled) b.disabled = true;
+    b.onclick = handler;
     return b;
   }
 
-  function render() {
-    var start = (page - 1) * PER;
+  function paint() {
+    var start = (page - 1) * per;
     for (var i = 0; i < cards.length; i++) {
-      cards[i].style.display = (i >= start && i < start + PER) ? '' : 'none';
+      cards[i].style.display = (i >= start && i < start + per) ? '' : 'none';
     }
+  }
 
+  function buildPager() {
     pager.innerHTML = '';
 
-    var prev = btn('\u2190 \u4e0a\u4e00\u9875');
-    prev.disabled = page === 1;
-    prev.onclick = function () { go(page - 1); };
-    pager.appendChild(prev);
+    pager.appendChild(mkBtn('\u9996\u9875', '\u7b2c\u4e00\u9875', function () { go(1); }, page === 1));
+    pager.appendChild(mkBtn('\u2190 \u4e0a\u4e00\u9875', '\u4e0a\u4e00\u9875', function () { go(page - 1); }, page === 1));
 
     var nums = [];
     for (var p = 1; p <= total; p++) {
@@ -2362,61 +2377,102 @@ a:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
     }
     var last = 0;
     for (var k = 0; k < nums.length; k++) {
-      var n = nums[k];
-      if (last && n - last > 1) {
-        var gap = document.createElement('span');
-        gap.className = 'gap';
-        gap.textContent = '\u2026';
-        pager.appendChild(gap);
-      }
       (function (target) {
-        var b = btn(String(target));
+        if (last && target - last > 1) {
+          var gap = document.createElement('span');
+          gap.className = 'gap';
+          gap.textContent = '\u2026';
+          pager.appendChild(gap);
+        }
+        var b = mkBtn(String(target), '\u7b2c ' + target + ' \u9875', function () { go(target); }, false);
         if (target === page) b.setAttribute('aria-current', 'page');
-        b.onclick = function () { go(target); };
         pager.appendChild(b);
-      })(n);
-      last = n;
+      })(nums[k]);
+      last = nums[k];
     }
 
-    var next = btn('\u4e0b\u4e00\u9875 \u2192');
-    next.disabled = page === total;
-    next.onclick = function () { go(page + 1); };
-    pager.appendChild(next);
+    pager.appendChild(mkBtn('\u4e0b\u4e00\u9875 \u2192', '\u4e0b\u4e00\u9875', function () { go(page + 1); }, page === total));
+    pager.appendChild(mkBtn('\u672b\u9875', '\u6700\u540e\u4e00\u9875', function () { go(total); }, page === total));
+
+    var wrap = document.createElement('label');
+    wrap.className = 'psel';
+    var lab = document.createElement('span');
+    lab.textContent = '\u6bcf\u9875';
+    var pick = document.createElement('select');
+    pick.setAttribute('aria-label', '\u6bcf\u9875\u6761\u6570');
+    for (var s = 0; s < SIZES.length; s++) {
+      var o = document.createElement('option');
+      o.value = String(SIZES[s]);
+      o.textContent = SIZES[s] + ' \u7bc7';
+      if (SIZES[s] === per) o.selected = true;
+      pick.appendChild(o);
+    }
+    pick.onchange = function () {
+      per = parseInt(pick.value, 10) || 12;
+      try { window.localStorage.setItem(KEY, String(per)); } catch (e) {}
+      calc();
+      page = Math.min(page, total);
+      paint();
+      buildPager();
+      syncUrl(false);
+    };
+    wrap.appendChild(lab);
+    wrap.appendChild(pick);
+    pager.appendChild(wrap);
 
     var info = document.createElement('span');
     info.className = 'pinfo';
-    info.textContent = '\u5171 ' + cards.length + ' \u7bc7 \u00b7 \u7b2c ' + page + '/' + total + ' \u9875';
+    info.textContent = '\u5171 ' + cards.length + ' \u7bc7\u8d44\u8baf \u00b7 \u7b2c ' + page + ' / ' + total + ' \u9875';
     pager.appendChild(info);
+
+    pager.setAttribute('aria-label', '\u8d44\u8baf\u5217\u8868\u5206\u9875\uff0c\u5171 ' + total + ' \u9875');
   }
 
-  function go(target, silent) {
-    if (target < 1) target = 1;
-    if (target > total) target = total;
-    if (target === page) return;
-    page = target;
-    render();
-    try { history.replaceState(null, '', '#news-page-' + page); } catch (e) {}
-    if (!silent) {
+  function syncUrl(scroll) {
+    try {
+      window.history.replaceState(null, '', page > 1 ? '#news-page-' + page : '#news');
+    } catch (e) {}
+    if (scroll) {
       var sec = document.getElementById('news');
       if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   }
 
-  function fromHash() {
-    var m = /#news-page-(\d+)/.exec(location.hash || '');
-    if (m) {
-      var p = parseInt(m[1], 10);
-      if (p >= 1 && p <= total) return p;
-    }
-    return 1;
+  function go(target, silent) {
+    target = Math.min(Math.max(1, target), total);
+    if (target === page) return;
+    page = target;
+    paint();
+    buildPager();
+    syncUrl(!silent);
   }
 
-  page = fromHash();
-  render();
+  function fromUrl() {
+    var m = /[?&]page=(\d+)/.exec(window.location.search || '');
+    if (!m) m = /#news-page-(\d+)/.exec(window.location.hash || '');
+    if (!m) return 1;
+    var p = parseInt(m[1], 10);
+    return (p >= 1) ? Math.min(p, total) : 1;
+  }
+
+  calc();
+  page = fromUrl();
+  paint();
+  buildPager();
 
   window.addEventListener('hashchange', function () {
-    var p = fromHash();
-    if (p !== page) { page = p; render(); }
+    var p = fromUrl();
+    if (p !== page) { page = p; paint(); buildPager(); }
+  });
+
+  document.addEventListener('keydown', function (ev) {
+    if (ev.target && /^(INPUT|SELECT|TEXTAREA)$/.test(ev.target.tagName)) return;
+    if (ev.key !== 'ArrowLeft' && ev.key !== 'ArrowRight') return;
+    var sec = document.getElementById('news');
+    if (!sec) return;
+    var r = sec.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (ev.key === 'ArrowLeft') go(page - 1); else go(page + 1);
   });
 })();
 </script>
