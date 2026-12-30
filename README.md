@@ -7,12 +7,14 @@
 殡葬行业资讯站，提供殡葬政策法规、节地生态安葬、骨灰盒材质选购与价格参考等实用信息。
 
 ## 站点结构
-- `index.html` — 首页（头条、政策速览、材质速览、资讯列表）
+- `index.html` — 首页（头条、政策速览、材质速览、资讯列表第 1 页）
+- `page-2.html` … `page-18.html` — 资讯列表第 2 页起（静态分页，每页 12 篇）
 - `news/` — 资讯文章目录
 - `sitemap.xml` — 站点地图
 - `robots.txt` — 爬虫协议
 - `404.html` — 404 页面
 - `CNAME` — 自定义域名（骨灰盒.cn）
+- `build_pagination.py` — 资讯分页重建器（可反复运行）
 - `.github/workflows/deploy.yml` — GitHub Pages 自动部署
 
 ## 部署
@@ -21,12 +23,16 @@
 
 ## 更新文章流程
 1. 在 `news/` 下新建文章 HTML（参考现有文章模板）；
-2. 更新 `index.html` 资讯列表（置顶新文章）；
-3. 更新 `sitemap.xml`（新增 URL）；
-4. 运行 `python _check.py`（结构自检）与 `python _seocheck.py`（SEO 元信息核验）；
-5. 提交推送，等待 Actions 部署完成后验证线上 URL 与首页置顶。
+2. 把文章卡片插入 `index.html` 的 `<div class="news-grid">` 顶部（最新在前）；
+3. 运行 `python build_pagination.py`（按当前顺序重新切成每页 12 篇，重写首页与全部 page-N.html；可重复运行，幂等）；
+4. 运行 `python _build_sitemap.py`（全量重建 sitemap.xml），再跑 `python _check.py` 与 `python _seocheck.py`；
+5. 提交推送，等待 Actions 部署完成后验证线上 URL、首页第 1 页与末页分页。
 
-## 已发布文章索引（截至 2026-11-12，共 36 篇）
+> 分页页不依赖 JS：页码是普通链接，关闭 JavaScript 也能翻页；同时每个分页页带 canonical 与 rel=prev/next。
+
+## 已发布文章索引（早期存档，截至 2026-11-12，共 36 篇）
+
+> 站点文章已增至 211 篇（2026-12-31）。完整清单以 `sitemap.xml` 与首页分页（`index.html` + `page-2.html` … `page-18.html`）为准，下表仅为建站初期的分目录存档。
 
 ### 政策法规（6 篇）
 | 文件名 | 标题 |
