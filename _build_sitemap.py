@@ -11,7 +11,7 @@ for path in glob.glob(os.path.join(news, "*.html")):
         html = f.read()
     m = re.search(r'<link rel="canonical" href="([^"]+)"', html)
     loc = m.group(1) if m else "https://xn--0nx29kk17a.cn/news/" + os.path.basename(path)
-    d = re.search(r'</svg>(2026-\d\d-\d\d)<', html)
+    d = re.search(r'</svg>(\d{4}-\d\d-\d\d)<', html)
     date = d.group(1) if d else "2026-10-21"
     # priority：选购/政策类 0.9，其余 0.8（按 .cat 分类标签判定）
     c = re.search(r'<span class="cat">(.*?)</span>', html)
